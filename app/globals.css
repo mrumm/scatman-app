@@ -1,0 +1,254 @@
+:root {
+  --bg-a: #ffeaa2;
+  --bg-b: #ff8d6f;
+  --bg-c: #73d4ff;
+  --ink: #182031;
+  --card: rgba(255, 255, 255, 0.84);
+  --accent: #ff4f35;
+  --accent-2: #00a8a2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-body), "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--bg-a) 75%, white 25%) 0%, transparent 35%),
+    radial-gradient(circle at 85% 5%, color-mix(in srgb, var(--bg-c) 70%, white 30%) 0%, transparent 40%),
+    linear-gradient(130deg, var(--bg-a), var(--bg-b) 55%, var(--bg-c));
+}
+
+.page-shell {
+  position: relative;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(3px);
+  opacity: 0.45;
+  z-index: -1;
+  animation: wobble 7s ease-in-out infinite;
+}
+
+.blob-left {
+  width: 220px;
+  height: 220px;
+  left: -80px;
+  top: 30px;
+  background: #fff2b0;
+}
+
+.blob-right {
+  width: 260px;
+  height: 260px;
+  right: -90px;
+  top: 240px;
+  background: #96f2ff;
+  animation-delay: 1.4s;
+}
+
+.hero-card,
+.history-card {
+  border: 3px solid #fff;
+  border-radius: 24px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 38px rgba(24, 32, 49, 0.2);
+}
+
+.hero-card {
+  padding: 1.5rem 1.2rem 1.4rem;
+}
+
+.stamp {
+  margin: 0;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.2rem 0;
+  line-height: 1;
+  font-family: var(--font-display), "Impact", fantasy;
+  font-size: clamp(2rem, 9vw, 4.5rem);
+  color: var(--accent);
+  text-shadow: 2px 2px 0 #fff;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.equalizer {
+  height: 42px;
+  margin: 1rem 0 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 0.3rem;
+  align-items: end;
+}
+
+.equalizer span {
+  background: linear-gradient(to top, var(--accent-2), #ffb347);
+  height: 20%;
+  border-radius: 999px;
+  animation: bounce 1.15s ease-in-out infinite;
+}
+
+.line-box {
+  font-size: clamp(1rem, 2.8vw, 1.45rem);
+  line-height: 1.4;
+  font-weight: 700;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #fffaf2;
+  border: 2px dashed #ff9b7c;
+}
+
+.controls {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.btn {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.12);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: color-mix(in srgb, var(--accent) 70%, black 30%);
+}
+
+.btn.active {
+  background: var(--accent-2);
+  color: #fff;
+}
+
+.sliders {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.sliders label {
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle input {
+  width: 17px;
+  height: 17px;
+}
+
+.history-card {
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 0.55rem;
+  font-size: 1.25rem;
+}
+
+.placeholder {
+  margin: 0;
+  opacity: 0.82;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+li {
+  padding: 0.62rem 0.72rem;
+  background: #fff;
+  border-left: 5px solid #ffc95f;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    height: 24%;
+  }
+  25% {
+    height: 90%;
+  }
+  50% {
+    height: 45%;
+  }
+  75% {
+    height: 76%;
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@media (min-width: 800px) {
+  .page-shell {
+    padding-top: 3.2rem;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+  }
+
+  .history-card {
+    margin-top: 3.5rem;
+  }
+}
